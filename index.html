@@ -1,78 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#18181A">
-  <link rel="manifest" href="manifest.json">
-  <title>Dialhex</title>
-  <link rel="stylesheet" href="ui.css">
-  <link rel="preload" href="skins.json" as="fetch" crossorigin>
-  <link rel="preload" href="fonts/DialhexArchivoExpanded-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/DialhexArchivoExpanded-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/DialhexJetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #18181A;
-      touch-action: none;
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-    }
-    #loading {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #18181A;
-      color: #F2EEE6;
-      font-family: system-ui, sans-serif;
-      font-weight: 500;
-      font-size: 13px;
-      z-index: 10;
-      transition: opacity 0.3s;
-    }
-    #loading.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-    #loading span {
-      animation: pulse 1.5s ease-in-out infinite;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexgen · a hexagon puzzle game for web, iPhone, iPad and Apple TV</title>
+<meta name="description" content="Hexgen is a free hexagon puzzle: turn six triangles round a point to close a hex of one colour. Play in your browser now, with a new daily every day. No ads, no tracking, no purchases.">
+<link rel="canonical" href="https://dialhex.pages.dev/">
+<meta name="theme-color" content="#18181A">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<!-- When the app is live, add the Smart App Banner:
+<meta name="apple-itunes-app" content="app-id=APP_ID"> -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hexgen">
+<meta property="og:title" content="Hexgen · turn six. make one.">
+<meta property="og:description" content="A hexagon puzzle game. Play free in your browser, with a new daily every day. No ads, no tracking, no purchases.">
+<meta property="og:url" content="https://dialhex.pages.dev/">
+<meta property="og:image" content="https://dialhex.pages.dev/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/DialhexArchivoExpanded-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Hexgen",
+  "url": "https://dialhex.pages.dev/",
+  "image": "https://dialhex.pages.dev/img/og.png",
+  "description": "A hexagon puzzle game. Triangles fall into a six-sided bin; turn the six round any point to close a hex of one colour and clear it.",
+  "genre": ["Puzzle", "Arcade"],
+  "gamePlatform": ["Web browser", "iPhone", "iPad", "Apple TV"],
+  "operatingSystem": "Web, iOS, iPadOS, tvOS",
+  "applicationCategory": "Game",
+  "playMode": ["SinglePlayer", "MultiPlayer", "CoOp"],
+  "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 4 },
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Adam Tilley" }
+}
+</script>
+<style>
+  @font-face { font-family: Display; src: url(fonts/DialhexArchivoExpanded-ExtraBold.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: Text; src: url(fonts/DialhexArchivoExpanded-Medium.woff2) format("woff2"); font-display: swap; }
+  :root { --bg: #18181A; --panel: #222225; --ink: #F2EEE6; --dim: rgba(242, 238, 230, 0.62); --accent: #FFD23F; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); }
+  body { margin: 0; font: 16px/1.6 Text, -apple-system, system-ui, sans-serif; }
+  a { color: var(--accent); }
+  main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .button, .logo { font-family: Display, system-ui, sans-serif; font-weight: 800; }
+  h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 16px; }
+  h3 { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .dim { color: var(--dim); }
+  section { padding: 56px 0; border-top: 2px solid var(--panel); }
+
+  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; padding: 56px 0; border: 0; }
+  .logo { font-size: clamp(56px, 11vw, 112px); letter-spacing: 0.06em; line-height: 0.95; display: block; }
+  .tagline { display: block; font-size: clamp(18px, 2.6vw, 24px); color: var(--dim); margin-top: 10px; letter-spacing: 0.02em; }
+  .hero h1 { margin: 0 0 24px; }
+  .lede { font-size: 18px; max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .button { display: inline-block; padding: 14px 22px; border: 3px solid var(--ink); color: var(--ink); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; font-size: 15px; }
+  .button.primary { background: var(--ink); color: var(--bg); }
+  .button.soon { border-style: dashed; color: var(--dim); border-color: var(--dim); }
+  .phone { width: 100%; max-width: 300px; justify-self: center; border-radius: 28px; border: 3px solid var(--panel); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); padding: 20px; }
+  .card p { margin: 0; color: var(--dim); }
+  .steps { counter-reset: step; }
+  .steps .card h3::before { counter-increment: step; content: counter(step) ". "; color: var(--accent); }
+
+  .skins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+  .skins figure { margin: 0; }
+  .skins img { width: 100%; border-radius: 18px; border: 2px solid var(--panel); display: block; }
+  .skins figcaption { margin-top: 8px; color: var(--dim); font-size: 14px; }
+
+  .promise { text-align: center; }
+  .promise h2 { font-size: clamp(26px, 5vw, 44px); }
+  dl { margin: 0; }
+  dt { font-family: Display, system-ui, sans-serif; font-weight: 800; margin-top: 20px; }
+  dd { margin: 4px 0 0; color: var(--dim); }
+  footer { padding: 32px 24px 48px; color: var(--dim); font-size: 14px; border-top: 2px solid var(--panel); display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer a { color: var(--dim); }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+    .phone { max-width: 240px; }
+  }
+</style>
 </head>
 <body>
-  <div id="loading"><span>loading</span></div>
-  <canvas id="gameCanvas" aria-label="the bin"></canvas>
-  <div id="ui"></div>
-  <canvas id="fx" aria-hidden="true"></canvas>
-  <div id="announce" role="status" aria-live="polite"></div>
-  <script type="module">
-    import './main.js';
-    // main.js waits for skins.json and the fonts, so this runs once they're ready
-    document.getElementById('loading').classList.add('hidden');
-    setTimeout(() => document.getElementById('loading').remove(), 300);
-  </script>
+<main>
+  <header class="hero">
+    <div>
+      <h1><span class="logo">HEXGEN</span> <span class="tagline">a hexagon puzzle game</span></h1>
+      <p class="lede">Triangles fall into a six-sided bin. Grab any point where six triangles meet and turn them round it. Get all six to one colour and they close into a hex and clear.</p>
+      <p class="dim">Free in your browser now. Coming soon to iPhone, iPad and Apple TV.</p>
+      <div class="actions">
+        <a class="button primary" href="/play">play in your browser</a>
+        <!-- When the app is live, replace with the App Store badge, linked with ?pt=PROVIDER_TOKEN&ct=web-home -->
+        <span class="button soon">app store · soon</span>
+      </div>
+    </div>
+    <img class="phone" src="img/01-play-base.jpg" width="480" height="1043" alt="Hexgen in play: coloured triangles in a six-sided bin, with the dial over six of them">
+  </header>
+
+  <section>
+    <h2>turn six. make one.</h2>
+    <div class="grid steps">
+      <div class="card"><h3>grab a point</h3><p>Pick any point where six triangles meet. That's your dial.</p></div>
+      <div class="card"><h3>turn the six</h3><p>Turn the six triangles round it, one step at a time, either way.</p></div>
+      <div class="card"><h3>close a hex</h3><p>Six of one colour close into a hex and clear. Everything above falls into the gap.</p></div>
+      <div class="card"><h3>keep up</h3><p>As you clear hexes, new colours join, up to eight, and the triangles come faster. Fill the bin and it's over.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>four ways to play</h2>
+    <div class="grid">
+      <div class="card"><h3>spectrum</h3><p>Clear 48 hexes and bring in all eight colours to win.</p></div>
+      <div class="card"><h3>endless</h3><p>No end. Just you and the bin.</p></div>
+      <div class="card"><h3>sprint</h3><p>Three minutes. Score what you can.</p></div>
+      <div class="card"><h3>the daily dial</h3><p>One sprint a day, the same for everyone, with a twist or two in the rules. On the web.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>a party game for apple tv</h2>
+    <div class="grid">
+      <div class="card"><h3>versus</h3><p>Up to four players, each on their own bin, dealt the same triangles. Race a sprint, outlast everyone in endless, or be first to win spectrum.</p></div>
+      <div class="card"><h3>co-op</h3><p>Two players, two dials, one shared bin.</p></div>
+      <div class="card"><h3>your phone is the controller</h3><p>Anyone with Hexgen on their iPhone joins from the sofa, alongside game controllers and the Siri Remote.</p></div>
+      <div class="card"><h3>online co-op</h3><p>Invite a Game Center friend to share a bin from anywhere. Invite only: no strangers, no chat.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>six skins to unlock</h2>
+    <p class="dim">Every spectrum win, and every milestone of hexes cleared, opens the next one. Each brings its own palette, type and sound.</p>
+    <div class="skins">
+            <figure><img src="img/04-play-riso.jpg" width="480" height="1043" loading="lazy" alt="The riso skin: blue and yellow ink on paper grain"><figcaption>riso · ink and paper grain</figcaption></figure>
+      <figure><img src="img/05-play-crt.jpg" width="480" height="1043" loading="lazy" alt="The crt skin: green phosphor and scanlines"><figcaption>crt · green phosphor</figcaption></figure>
+      <figure><img src="img/06-play-flash.jpg" width="480" height="1043" loading="lazy" alt="The flash skin: heavy outlines and old-school colour"><figcaption>flash · heavy outlines</figcaption></figure>
+      <figure><img src="img/08-play-acid.jpg" width="480" height="1043" loading="lazy" alt="The acid skin: one strobing colour at a time"><figcaption>acid · one colour at a time</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="promise">
+    <h2>no ads. no tracking. no purchases.</h2>
+    <p class="dim">Hexgen collects no data and works offline. Every colour carries its own mark, so you never have to tell pieces apart by colour alone.</p>
+    <div class="actions" style="justify-content:center"><a class="button primary" href="/play">play now</a></div>
+  </section>
+
+  <section>
+    <h2>questions</h2>
+    <dl>
+      <dt>Is Hexgen free?</dt>
+      <dd>Yes. The web game and the apps are free, with no ads and no in-app purchases.</dd>
+      <dt>Do I need an account?</dt>
+      <dd>No. On iPhone, iPad and Apple TV, Game Center is optional and only used for leaderboards and online co-op.</dd>
+      <dt>Can I play offline?</dt>
+      <dd>Yes. The apps need no connection, apart from online co-op and leaderboards.</dd>
+      <dt>Can I play with friends?</dt>
+      <dd>On Apple TV, up to four people can play versus, or two can play co-op, using iPhones, game controllers or the Siri Remote. On iPhone and iPad you can play co-op online with a Game Center friend.</dd>
+      <dt>Which controllers work?</dt>
+      <dd>Xbox, PlayStation, MFi and other extended gamepads, plus keyboards: WASD or the arrow keys to move, Q and E to turn.</dd>
+      <dt>Is it on Android?</dt>
+      <dd>Not as an app, but the web game plays in any modern browser, on Android phones too.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <span>© 2026 Adam Tilley</span>
+  <a href="/play">play</a>
+  <a href="/support">support</a>
+  <a href="/privacy">privacy</a>
+</footer>
 </body>
 </html>

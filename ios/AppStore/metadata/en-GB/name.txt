@@ -1,1 +1,1 @@
-Hexgen
+Hexgen: Hexagon Puzzle

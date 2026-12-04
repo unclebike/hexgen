@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#18181A">
+  <link rel="manifest" href="manifest.json">
+  <title>Play Hexgen · free hexagon puzzle in your browser</title>
+  <meta name="description" content="Play Hexgen free in your browser: turn six triangles round a point to close a hex of one colour. Main, Endless, Sprint and a new daily puzzle every day. No ads, no sign-up.">
+  <link rel="canonical" href="https://dialhex.pages.dev/play">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hexgen">
+  <meta property="og:title" content="Play Hexgen in your browser">
+  <meta property="og:description" content="Turn six triangles, make one hex. A free hexagon puzzle with a new daily every day. No ads, no sign-up.">
+  <meta property="og:url" content="https://dialhex.pages.dev/play">
+  <meta property="og:image" content="https://dialhex.pages.dev/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="preload" href="skins.json" as="fetch" crossorigin>
+  <link rel="preload" href="fonts/DialhexArchivoExpanded-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/DialhexArchivoExpanded-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/DialhexJetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #18181A;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #loading {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #18181A;
+      color: #F2EEE6;
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      z-index: 10;
+      transition: opacity 0.3s;
+    }
+    #loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    #loading span {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading"><span>loading</span></div>
+  <canvas id="gameCanvas" aria-label="the bin"></canvas>
+  <div id="ui"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="announce" role="status" aria-live="polite"></div>
+  <script type="module">
+    import './main.js';
+    // main.js waits for skins.json and the fonts, so this runs once they're ready
+    document.getElementById('loading').classList.add('hidden');
+    setTimeout(() => document.getElementById('loading').remove(), 300);
+  </script>
+</body>
+</html>

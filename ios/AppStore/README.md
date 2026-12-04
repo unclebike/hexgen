@@ -9,12 +9,12 @@ you can paste them by hand or upload them with `fastlane deliver`.
 
 | # | Item | Status |
 | --- | --- | --- |
-| 0 | **Home-screen name.** The logo now says HEXGEN, but `CFBundleDisplayName` in `project.yml` (and so Info.plist) is still `Dialhex`. Change it to `Hexgen` and run `xcodegen generate`, or review may reject the build for a name mismatch (guideline 2.3.8). The bundle ID `xyz.unclebike.dialhex`, the leaderboard IDs and the `dialhex.pages.dev` domain can stay: players don't see them, apart from the URLs. | To do |
+| 0 | **Home-screen name.** `CFBundleDisplayName` in `project.yml` is `Hexgen`, matching the store name. The bundle ID `xyz.unclebike.dialhex` and the leaderboard IDs can stay: players never see them. | **Done** |
 | 1 | **Privacy manifest.** The app uses `UserDefaults`, a required-reason API. Without a manifest, the upload gets an ITMS-91053 rejection. Copy `PrivacyInfo.xcprivacy` to `ios/Dialhex/`, then run `xcodegen generate`. | **Done**: in the app, builds, bundled |
 | 2 | **Privacy policy and support URLs.** The pages are in [PR #12](https://github.com/unclebike/hexgen/pull/12), with contact support@unclebike.xyz. Merge it, check that `/privacy` and `/support` load, and make sure the address receives mail. The kit's `web/` copies match. | PR open |
 | 3 | **Review contact phone.** `metadata/review_information/phone_number.txt` has a placeholder. Apple only sees it, but it has to be real. | To do |
 | 4 | **Screenshots.** See [Screenshots](#screenshots). Required for iPhone 6.9″ and iPad 13″, because the target supports iPad (`TARGETED_DEVICE_FAMILY 1,2`). | **Enough to submit**; better shots recommended |
-| 5 | **Name availability.** Reserve "Hexgen" when you create the app record. If it's taken, fall back to "Hexgen: Triangle Puzzle" (23 chars). | Check |
+| 5 | **Name availability.** The store name is "Hexgen: Hexagon Puzzle" (22 chars), which puts a searched keyword in the title. Reserve it when you create the app record. If it's taken, fall back to "Hexgen: Triangle Puzzle" (23 chars). | Check |
 | 6 | **Game Center leaderboards.** Create the three leaderboards in [Game Center](#game-center) and add them to version 1.0. Otherwise the submitted scores go nowhere and review may flag it. | To do |
 | 7 | **Archive.** Version 1.0, build 1, team 5C2GM29P79, bundle `xyz.unclebike.dialhex`. Product › Archive › Distribute › App Store Connect. | To do |
 
@@ -23,8 +23,8 @@ you can paste them by hand or upload them with `fastlane deliver`.
 | Field | Value |
 | --- | --- |
 | Platform | iOS |
-| Name | Hexgen |
-| Primary language | English (U.K.). The app's copy says "colour". If you'd rather have en-US, rename `metadata/en-GB` to `en-US`. |
+| Name | Hexgen: Hexagon Puzzle (`metadata/<locale>/name.txt`) |
+| Primary language | English (U.K.). The app's copy says "colour". `metadata/en-US` is a second localization with US spelling: add English (U.S.) in App Store Connect so the US store, the biggest, has its own listing and keyword field. |
 | Bundle ID | `xyz.unclebike.dialhex` |
 | SKU | `hexgen-ios` |
 | User access | Full access |
@@ -33,7 +33,7 @@ you can paste them by hand or upload them with `fastlane deliver`.
 
 | Field | Value |
 | --- | --- |
-| Subtitle | `metadata/en-GB/subtitle.txt` (25/30) |
+| Subtitle | `metadata/en-GB/subtitle.txt` (29/30) |
 | Category | Games |
 | Subcategories | Puzzle, then Arcade |
 | Content rights | **No**, the app doesn't contain, show or access third-party content. The bundled fonts are OFL-licensed and their licences ship in the app. |
@@ -100,15 +100,22 @@ Claim only what the app actually supports. Reviewers can test these.
 
 | Field | File | Limit |
 | --- | --- | --- |
-| Promotional text | `metadata/en-GB/promotional_text.txt` | 164/170 |
-| Description | `metadata/en-GB/description.txt` | 1957/4000 |
-| Keywords | `metadata/en-GB/keywords.txt` | 100/100 |
+| Promotional text | `metadata/<locale>/promotional_text.txt` | 141/170 |
+| Description | `metadata/<locale>/description.txt` | ~2500/4000 |
+| Keywords | `metadata/<locale>/keywords.txt` | 96/100 (en-GB), 95/100 (en-US) |
 | Support URL | `metadata/en-GB/support_url.txt` | |
 | Marketing URL | `metadata/en-GB/marketing_url.txt` (the web game) | |
 | What's New | You can't enter it for a first version. | |
 
-The keywords leave out words App Store search already covers: the app name,
-"puzzle" and "games" (from the category), and plurals.
+The keywords leave out words App Store search already covers: anything in the
+name or subtitle (hexgen, hexagon, puzzle, rotate, match, falling, blocks),
+"games" (from the category), and plurals. They add the Apple TV party features
+(tv, party, versus, coop, multiplayer, friends), which most hex puzzles don't
+have. Before you submit, check each word's popularity with Apple Search Ads
+(free with an account) and swap out any that score near zero.
+
+The store copy says nothing about the daily: it's only in the web game so far.
+Add it to the description, promotional text and keywords when the iOS app has it.
 
 ## 8. Build, export compliance, controllers
 
