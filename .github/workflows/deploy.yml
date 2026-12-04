@@ -17,10 +17,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Publish only the website, not the whole repo: ios/ holds the App Store
+      # kit, including App Review contact details that mustn't be public
+      - name: Collect the site
+        run: |
+          mkdir dist
+          cp -R *.html *.js *.css *.json _headers robots.txt sitemap.xml fonts img dist/
+          rm -f dist/fonts/build.py dist/fonts/README.md dist/fonts/.gitignore
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=dialhex
+          command: pages deploy dist --project-name=dialhex
           wranglerVersion: "4"

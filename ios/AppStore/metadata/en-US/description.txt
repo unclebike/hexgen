@@ -1,0 +1,45 @@
+Triangles fall into a six-sided bin. Grab any point where six triangles meet and turn them around it. Get all six to one color and they close into a hex and clear.
+
+As you clear hexes, new colors join the bin, up to eight, and the triangles come faster. Let the bin fill and the game is over.
+
+NO ADS. NO TRACKING. NO PURCHASES.
+Hexgen is free, works offline and collects no data. Game Center is optional.
+
+THREE SOLO MODES
+• SPECTRUM: clear 48 hexes, bring in all eight colors, and win.
+• ENDLESS: no end. Just you and the bin.
+• SPRINT: three minutes. Score what you can.
+
+Points climb with every new color in play. Look out for glowing triangles: clear one and it either drains the bottom of the bin or turns every triangle of one color into another.
+
+A PARTY GAME FOR APPLE TV
+• VERSUS: up to four players, each on their own bin, dealt the same triangles. Race for the best SPRINT, outlast everyone in ENDLESS, or be first to win SPECTRUM.
+• CO-OP: two players, two dials, one shared bin.
+• Your iPhone is the controller. Anyone with Hexgen on their phone can join from the couch, alongside game controllers and the Siri Remote.
+
+ONLINE CO-OP
+Invite a Game Center friend to share a bin from anywhere. Invite only: no strangers, no chat.
+
+SIX SKINS TO UNLOCK
+Every SPECTRUM win, and every milestone of lifetime hexes cleared, opens the next skin. Each one brings its own palette, type and sound:
+• base: dark and bright, the original
+• riso: risograph ink and paper grain
+• crt: green phosphor and scanlines
+• flash: heavy outlines and old-school color
+• mono: grayscale with one red
+• acid: one strobing color at a time
+
+BUILT TO READ AT A GLANCE
+Every color carries its own mark (a dot, a ring, spokes and more), so you never have to tell pieces apart by color alone.
+
+LEADERBOARDS
+Every mode has its own Game Center leaderboard. Sign in to see where you rank. You can play without signing in.
+
+PLAY IT YOUR WAY
+• Portrait or landscape, on iPhone, iPad and Apple TV.
+• Touch: tap a point to grab it, tap again to turn. Use the turn buttons, or twist with two fingers. In landscape, tap low on either side to turn.
+• Game controllers: Xbox, PlayStation, MFi and other extended gamepads, with rumble. On PlayStation controllers, the light bar glows the newest color.
+• Keyboards: WASD or the arrow keys to move, Q and E to turn, 1, 2 and 3 to start a mode.
+• Haptics, plus a synthesized sound that changes as each color joins.
+
+Play it in your browser too, at the Hexgen website.

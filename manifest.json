@@ -1,10 +1,14 @@
 {
-  "name": "Dialhex",
-  "short_name": "Dialhex",
-  "description": "A hexagonal puzzle game",
-  "start_url": "/",
+  "name": "Hexgen",
+  "short_name": "Hexgen",
+  "description": "A hexagon puzzle game: turn six triangles, make one hex.",
+  "start_url": "/play",
   "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#18181A",
-  "theme_color": "#18181A"
+  "theme_color": "#18181A",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }
