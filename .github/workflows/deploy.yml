@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Just after midnight UTC, so the new day's daily page goes up
+  schedule:
+    - cron: "7 0 * * *"
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -22,8 +25,16 @@ jobs:
       - name: Collect the site
         run: |
           mkdir dist
-          cp -R *.html *.js *.css *.json _headers robots.txt sitemap.xml fonts img dist/
+          cp -R *.html *.js *.css *.json _headers robots.txt fonts img dist/
           rm -f dist/fonts/build.py dist/fonts/README.md dist/fonts/.gitignore
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # The daily archive, how-to-play and the sitemap, from daily.js and skins.json
+      - name: Build the generated pages
+        run: node tools/build-pages.mjs dist
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

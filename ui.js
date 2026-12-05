@@ -38,6 +38,7 @@ const view = {
   reveal: false, // the menu builds in, once, as it opens
   enter: false,  // a card or the pause menu fades in, once, as it opens
   card: null,    // 'setup' | 'howTo' | 'daily'
+  cardDaily: null, // the daily card's day, when it isn't today's (an archive link)
   tab: 0,        // the how-to's open section
   pause: null,   // { hidesBoard }
   result: null,  // what the finished game earned
@@ -242,6 +243,7 @@ function openCard(card) {
 function closeCard() {
   const card = view.card;
   view.card = null;
+  view.cardDaily = null;
   preview = null;
   render();
   root.querySelector(`[data-id="${card}"]`)?.focus({ preventScroll: true });
@@ -443,29 +445,44 @@ function howToCard() {
 
 // ===== Daily intro =====
 
-/** The card before a daily: today's rule changes, how a daily works, and how the day's gone so far. */
+/** A day as "4 dec 2026". */
+const dayLabel = day => new Date(day * 86_400_000)
+  .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).toLowerCase();
+
+/** Open the daily card on an earlier day's daily, from an archive link. */
+export function showDailyCard(daily) {
+  view.cardDaily = daily;
+  openCard('daily');
+}
+
+/**
+ * The card before a daily: its rule changes, how a daily works, and how the day's
+ * gone so far. An archive day's daily says so, and has no streak.
+ */
 function dailyCard() {
   const text = copy().daily;
-  const daily = actions.todaysDaily();
+  const daily = view.cardDaily ?? actions.todaysDaily();
+  const archive = !!daily.archive;
   const result = dailyResult(daily.day);
-  const streak = dailyStreak(daily.day);
+  const streak = archive ? 0 : dailyStreak(daily.day);
   const today = result && [
     text.firstTryScore.replace('%d', result.firstTry),
     text.best.replace('%d', result.best),
     streak > 1 && text.streak.replace('%d', streak),
   ].filter(Boolean).join(' · ');
-  return h('div', { class: cardClass(), role: 'dialog', 'aria-label': text.introTitle },
+  const title = archive ? text.archiveTitle.replace('%@', dayLabel(daily.day)) : text.introTitle;
+  return h('div', { class: cardClass(), role: 'dialog', 'aria-label': title },
     h('div', { class: 'card-scroll scroll', tabindex: '-1' },
       h('div', { class: 'card-column daily-intro' },
-        h('header', { class: 'daily-head' }, art('daily', 48, 34, daily.day), h('h1', {}, text.introTitle)),
-        h('p', { class: 'body' }, text.introBody),
+        h('header', { class: 'daily-head' }, art('daily', 48, 34, daily.day), h('h1', {}, title)),
+        h('p', { class: 'body' }, archive ? text.archiveBody : text.introBody),
         h('div', { class: 'today' }, daily.modifiers.map(m => h('div', { class: 'modifier large' },
           modifierIcon(m, 44),
           h('div', {}, h('h3', {}, text.modifiers[m].title), h('p', {}, text.modifiers[m].detail))))),
         h('ul', { class: 'points' }, text.introPoints.map(point => h('li', {}, point))),
         today && h('p', { class: 'body' }, today),
         h('div', { class: 'row buttons' },
-          faceButton(text.start, actions.startDaily, { id: 'start' }),
+          faceButton(text.start, () => actions.startDaily(daily), { id: 'start' }),
           faceButton(text.back, closeCard, { id: 'back' })))));
 }
 
@@ -511,8 +528,9 @@ function resultOverlay() {
 }
 
 /** How the day's daily stands: a blind first try, or the first try against the best, and the streak. */
-function dailyFinish({ first, result, streak, unkept }) {
+function dailyFinish({ first, result, streak, unkept, archive }) {
   const text = copy().daily;
+  if (archive) return h('div', { class: 'daily-finish' }, h('p', {}, text.archiveKept));
   return h('div', { class: 'daily-finish' },
     unkept && h('p', {}, text.unkept),
     !unkept && first && h('p', {}, text.firstTry),
@@ -605,7 +623,7 @@ function render() {
 export const refreshUI = render;
 
 export function showMenu({ reveal = true } = {}) {
-  Object.assign(view, { menu: true, reveal, card: null, pause: null, result: null });
+  Object.assign(view, { menu: true, reveal, card: null, cardDaily: null, pause: null, result: null });
   preview = null;
   render();
 }

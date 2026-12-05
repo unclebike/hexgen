@@ -15,6 +15,7 @@ import {
 } from './audio.js';
 import {
   initUI, showMenu, showPlay, showPause, hidePause, showResult, refreshUI, tickUI, announce, cardOpen,
+  showDailyCard,
 } from './ui.js';
 import { oneTurnFromHex, finishesHex } from './hexdetect.js';
 import {
@@ -206,7 +207,7 @@ document.addEventListener('visibilitychange', () => {
 
 initUI(document.getElementById('ui'), document.getElementById('announce'), {
   start: startGame,
-  startDaily: () => beginGame({ daily: todaysDaily() }),
+  startDaily: daily => beginGame({ daily: daily ?? todaysDaily() }),
   todaysDaily,
   cycleSkin() {
     cycleSkin();
@@ -351,6 +352,8 @@ function handleGameEvents(events) {
 
 /** Keep a finished daily's score as the day's first try or a new best. */
 function finishDaily(daily, score) {
+  // Archive games are for fun: no record, no streak
+  if (daily.archive) return { newBest: false, finish: { archive: true } };
   const latest = latestDailyDay();
   // The clock is behind a day already played: it was set forward to play early, or back since
   if (latest !== null && daily.day < latest) {
@@ -490,9 +493,25 @@ function gameLoop(timestamp) {
   requestAnimationFrame(gameLoop);
 }
 
+// The first day the web game had a daily: the archive starts here
+const FIRST_ARCHIVE_DAY = Date.UTC(2026, 10, 6) / 86_400_000;
+
+/** The daily a ?daily=YYYY-MM-DD link asks for: today's, an archive day's, or null. */
+function linkedDaily() {
+  const value = new URLSearchParams(location.search).get('daily');
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const day = Date.parse(`${value}T00:00:00Z`) / 86_400_000;
+  // Rejects dates that roll over (2026-02-31) and days not dealt yet
+  if (!Number.isInteger(day) || new Date(day * 86_400_000).toISOString().slice(0, 10) !== value) return null;
+  if (day < FIRST_ARCHIVE_DAY || day > todayNumber()) return null;
+  return day === todayNumber() ? todaysDaily() : { ...dailyChallenge(day), archive: true };
+}
+
 startDemo();
 setLayout('menu', settings.leftHanded, true);
 tickLayout(0);
 refreshEffects();
 showMenu();
+const linked = linkedDaily();
+if (linked) showDailyCard(linked);
 requestAnimationFrame(gameLoop);
