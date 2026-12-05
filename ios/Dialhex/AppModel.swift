@@ -869,6 +869,9 @@ final class AppModel {
                 isNewHighScore = scores.finish(game.score, mode: game.mode)
                 recordGame()
                 gameEndedForTips(game)
+                #if os(iOS)
+                ReviewPrompt.gameFinished(won: won, newBest: isNewHighScore)
+                #endif
             }
         }
     }

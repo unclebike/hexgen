@@ -1,0 +1,66 @@
+/* site.css — the website's pages (not the game): landing, daily archive, guides */
+@font-face { font-family: Display; src: url(/fonts/DialhexArchivoExpanded-ExtraBold.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Text; src: url(/fonts/DialhexArchivoExpanded-Medium.woff2) format("woff2"); font-display: swap; }
+:root { --bg: #18181A; --panel: #222225; --ink: #F2EEE6; --dim: rgba(242, 238, 230, 0.62); --accent: #FFD23F; }
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); }
+body { margin: 0; font: 16px/1.6 Text, -apple-system, system-ui, sans-serif; }
+a { color: var(--accent); }
+main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, .button, .logo { font-family: Display, system-ui, sans-serif; font-weight: 800; }
+h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 16px; }
+h3 { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px; }
+p { margin: 0 0 14px; }
+.dim { color: var(--dim); }
+section { padding: 56px 0; border-top: 2px solid var(--panel); }
+
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; padding: 56px 0; border: 0; }
+.logo { font-size: clamp(56px, 11vw, 112px); letter-spacing: 0.06em; line-height: 0.95; display: block; }
+.tagline { display: block; font-size: clamp(18px, 2.6vw, 24px); color: var(--dim); margin-top: 10px; letter-spacing: 0.02em; }
+.hero h1 { margin: 0 0 24px; }
+.lede { font-size: 18px; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.button { display: inline-block; padding: 14px 22px; border: 3px solid var(--ink); color: var(--ink); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; font-size: 15px; }
+.button.primary { background: var(--ink); color: var(--bg); }
+.button.soon { border-style: dashed; color: var(--dim); border-color: var(--dim); }
+.phone { width: 100%; max-width: 300px; justify-self: center; border-radius: 28px; border: 3px solid var(--panel); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.card { background: var(--panel); padding: 20px; }
+.card p { margin: 0; color: var(--dim); }
+.steps { counter-reset: step; }
+.steps .card h3::before { counter-increment: step; content: counter(step) ". "; color: var(--accent); }
+
+.skins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.skins figure { margin: 0; }
+.skins img { width: 100%; border-radius: 18px; border: 2px solid var(--panel); display: block; }
+.skins figcaption { margin-top: 8px; color: var(--dim); font-size: 14px; }
+
+.promise { text-align: center; }
+.promise h2 { font-size: clamp(26px, 5vw, 44px); }
+dl { margin: 0; }
+dt { font-family: Display, system-ui, sans-serif; font-weight: 800; margin-top: 20px; }
+dd { margin: 4px 0 0; color: var(--dim); }
+footer { padding: 32px 24px 48px; color: var(--dim); font-size: 14px; border-top: 2px solid var(--panel); display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer a { color: var(--dim); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+  .phone { max-width: 240px; }
+}
+
+/* Top bar on inner pages */
+.topbar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 20px 0; }
+.topbar .mark { font-family: Display, system-ui, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 0.08em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.topbar a:not(.mark) { color: var(--dim); text-decoration: none; }
+.topbar a[aria-current] { color: var(--ink); }
+.page-head { padding: 32px 0 8px; }
+.page-head h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.05; margin: 0 0 12px; }
+.tag { display: inline-block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.days { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.days a { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; background: var(--panel); padding: 14px 18px; color: var(--ink); text-decoration: none; }
+.days a:hover, .days a:focus-visible { outline: 2px solid var(--ink); }
+.days .rules { color: var(--dim); }
+.pager { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.prose { max-width: 40em; }
+.prose h2 { margin-top: 8px; }
