@@ -1,0 +1,5 @@
+
+# App Review contact details and demo login: personal, keep them local only.
+# fastlane deliver still reads them from disk.
+ios/AppStore/metadata/review_information/*
+!ios/AppStore/metadata/review_information/notes.txt

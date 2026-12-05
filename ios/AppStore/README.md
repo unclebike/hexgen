@@ -155,6 +155,9 @@ achievements yet.
 | First / last name | `review_information/first_name.txt`, `last_name.txt` |
 | Email | `review_information/email_address.txt` |
 | Phone | `review_information/phone_number.txt` (**placeholder, replace**) |
+
+These files (all but `notes.txt`) are git-ignored, so they stay on your machine:
+create them locally if they're missing. Never commit them: the repo is public.
 | Notes | `review_information/notes.txt` |
 
 Release: **Manually release this version**, so you can make sure the support
