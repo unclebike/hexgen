@@ -25,7 +25,7 @@ jobs:
       - name: Collect the site
         run: |
           mkdir dist
-          cp -R *.html *.js *.css *.json _headers robots.txt fonts img dist/
+          cp -R *.html *.js *.css *.json _headers robots.txt fonts img guides dist/
           rm -f dist/fonts/build.py dist/fonts/README.md dist/fonts/.gitignore
 
       - uses: actions/setup-node@v5

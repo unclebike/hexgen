@@ -165,6 +165,14 @@ and privacy pages are live first.
 
 ## Screenshots
 
+**Upload the captioned set:** `screenshots-captioned/en-GB` and `en-US` (6 iPhone
+6.9″, 1 iPad 13″), made from the raw captures below by
+`node tools/caption-screenshots.mjs` (needs Google Chrome). Each shot takes its
+skin's colours and display font; captions and order are in the script. Retake
+the raw shots and re-run it to refresh them. With fastlane, pass
+`--screenshots_path ./screenshots-captioned`.
+
+
 **Captured** (in `screenshots/en-GB/`, raw simulator captures, no captions):
 
 | File | Size | Shows |
@@ -212,5 +220,5 @@ and hide the lessons with `… dialhex_lessons_learned -array 0 1 2 3`. Save wit
 ```sh
 cd ios/AppStore
 fastlane deliver --skip_binary_upload --metadata_path ./metadata \
-  --screenshots_path ./screenshots --app_identifier xyz.unclebike.dialhex
+  --screenshots_path ./screenshots-captioned --app_identifier xyz.unclebike.dialhex
 ```
