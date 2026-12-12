@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dailyChallenge, todayNumber, isHelp } from '../daily.js';
 
-const ORIGIN = 'https://dialhex.pages.dev';
+const ORIGIN = 'https://hexgen.unclebike.xyz';
 // The first day the web game had a daily (matches FIRST_ARCHIVE_DAY in main.js)
 const FIRST_DAY = Date.UTC(2026, 10, 6) / 86_400_000;
 
